@@ -1,3 +1,10 @@
 spring:
   application:
     name: mirage-ai-agent
+  profiles:
+    active: local
+
+
+kind: Application
+
+
