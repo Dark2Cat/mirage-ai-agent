@@ -1,0 +1,10 @@
+# Using spring-ai-starter-mcp-server
+spring:
+  ai:
+    mcp:
+      server:
+        name: mirage-image-search-mcp-server
+        version: 1.0.0
+        type: SYNC
+        # stdio
+        stdio: false
