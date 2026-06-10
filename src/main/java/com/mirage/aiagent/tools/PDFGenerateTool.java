@@ -6,6 +6,7 @@ import com.itextpdf.kernel.font.PdfFontFactory;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Paragraph;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
 
@@ -37,6 +38,10 @@ public class PDFGenerateTool {
                 // 使用内置中文字体
                 PdfFont font = PdfFontFactory.createFont("STSongStd-Light", "UniGB-UCS2-H");
                 doc.setFont(font);
+                // 创建段落
+                Paragraph paragraph = new Paragraph(content);
+                doc.add(paragraph);
+
                 return "生成PDF文件成功：" + filePath;
             }
         } catch (Exception e) {
