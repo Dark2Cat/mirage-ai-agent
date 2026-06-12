@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import reactor.core.publisher.Flux;
 
 /**
  * @description: 智能AI伴侣应用
@@ -72,5 +73,21 @@ public class LittleNineApp {
         // log.info("do chat content: {}", content);
         return content;
 
+    }
+
+    /**
+     * 流式输出聊天
+     * @param message 消息
+     * @param chatId 会话id
+     * @return
+     */
+    public Flux<String> doChatByStream(String message, String chatId) {
+        Flux<String> content = chatClient
+                .prompt()
+                .user(message)
+                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
+                .stream()
+                .content();
+        return content;
     }
 }
